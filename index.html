@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Rok Battles</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section id="menuScreen" class="screen menu-screen">
+        <div class="menu-copy">
+          <p class="eyebrow">Cartoon Doodle Arena Fighter</p>
+          <h1 class="menu-title">
+            <span class="menu-title__word">rok</span>
+            <span class="menu-title__word menu-title__word--offset">battles</span>
+          </h1>
+          <p class="menu-description">
+            Two scrappy rocks enter the arena. One leaves with pebbles in its path.
+          </p>
+          <div class="menu-status-strip">
+            <span class="menu-status-pill">1v1 doodle duels</span>
+            <span class="menu-status-pill">250 health each</span>
+            <span class="menu-status-pill">weird weapon powers</span>
+          </div>
+          <div class="menu-actions">
+            <button id="playButton" class="rock-play-button" type="button">
+              <span class="rock-play-button__art">
+                <span class="rock-face">
+                  <span class="rock-eye"></span>
+                  <span class="rock-eye"></span>
+                  <span class="rock-smile"></span>
+                </span>
+              </span>
+              <span class="rock-play-button__label">Play</span>
+            </button>
+            <button id="openWeaponsButton" class="rock-play-button rock-play-button--weapons" type="button">
+              <span class="rock-play-button__art rock-play-button__art--weapons">
+                <span class="rock-play-button__weapon rock-play-button__weapon--shield"></span>
+                <span class="rock-play-button__weapon rock-play-button__weapon--sword"></span>
+                <span class="rock-face rock-face--weapons">
+                  <span class="rock-eye"></span>
+                  <span class="rock-eye"></span>
+                  <span class="rock-smile"></span>
+                </span>
+              </span>
+              <span class="rock-play-button__label rock-play-button__label--stacked">
+                <span class="rock-play-button__label-main">Weapons</span>
+                <span class="rock-play-button__label-sub">Menu</span>
+              </span>
+            </button>
+          </div>
+          <div class="selected-loadout">
+            <div class="selected-loadout__top">
+              <div>
+                <span class="selected-loadout__label">Your weapon</span>
+                <strong id="selectedWeaponName">Wooden Sword</strong>
+              </div>
+              <span class="selected-loadout__badge">Ready to rumble</span>
+            </div>
+            <p id="selectedWeaponSummary"></p>
+            <div class="selected-loadout__footer">
+              <span>6 doodle weapons</span>
+              <span>arena platforms</span>
+              <span>mobile + keyboard</span>
+            </div>
+          </div>
+          <div class="menu-controls">
+            <span>Desktop: Arrow keys, Space, Q, W</span>
+            <span>Mobile: Drag joystick and tap action buttons</span>
+          </div>
+        </div>
+
+        <div class="menu-hero" aria-hidden="true">
+          <div class="menu-hero__card">
+            <div class="menu-hero__sun"></div>
+            <div class="menu-hero__cloud menu-hero__cloud--one"></div>
+            <div class="menu-hero__cloud menu-hero__cloud--two"></div>
+            <div class="menu-hero__stamp">Rock vs Rock</div>
+
+            <div class="menu-hero__weapon-burst">
+              <span class="menu-hero__weapon menu-hero__weapon--sword"></span>
+              <span class="menu-hero__weapon menu-hero__weapon--shield"></span>
+              <span class="menu-hero__weapon menu-hero__weapon--pixel"></span>
+              <span class="menu-hero__weapon menu-hero__weapon--dumpling"></span>
+            </div>
+
+            <div class="menu-hero__spark menu-hero__spark--one"></div>
+            <div class="menu-hero__spark menu-hero__spark--two"></div>
+            <div class="menu-hero__spark menu-hero__spark--three"></div>
+
+            <div class="menu-doodle-rock menu-doodle-rock--player">
+              <span class="menu-doodle-rock__arm menu-doodle-rock__arm--left"></span>
+              <span class="menu-doodle-rock__arm menu-doodle-rock__arm--right"></span>
+              <span class="menu-doodle-rock__leg menu-doodle-rock__leg--left"></span>
+              <span class="menu-doodle-rock__leg menu-doodle-rock__leg--right"></span>
+              <span class="menu-doodle-rock__body">
+                <span class="menu-doodle-rock__eye menu-doodle-rock__eye--left"></span>
+                <span class="menu-doodle-rock__eye menu-doodle-rock__eye--right"></span>
+                <span class="menu-doodle-rock__mouth"></span>
+                <span class="menu-doodle-rock__crack menu-doodle-rock__crack--one"></span>
+                <span class="menu-doodle-rock__crack menu-doodle-rock__crack--two"></span>
+              </span>
+            </div>
+
+            <div class="menu-doodle-rock menu-doodle-rock--enemy">
+              <span class="menu-doodle-rock__arm menu-doodle-rock__arm--left"></span>
+              <span class="menu-doodle-rock__arm menu-doodle-rock__arm--right"></span>
+              <span class="menu-doodle-rock__leg menu-doodle-rock__leg--left"></span>
+              <span class="menu-doodle-rock__leg menu-doodle-rock__leg--right"></span>
+              <span class="menu-doodle-rock__body">
+                <span class="menu-doodle-rock__eye menu-doodle-rock__eye--left"></span>
+                <span class="menu-doodle-rock__eye menu-doodle-rock__eye--right"></span>
+                <span class="menu-doodle-rock__mouth menu-doodle-rock__mouth--grumpy"></span>
+                <span class="menu-doodle-rock__crack menu-doodle-rock__crack--one"></span>
+                <span class="menu-doodle-rock__crack menu-doodle-rock__crack--two"></span>
+              </span>
+            </div>
+
+            <div class="menu-hero__platform menu-hero__platform--one"></div>
+            <div class="menu-hero__platform menu-hero__platform--two"></div>
+            <div class="menu-hero__ground"></div>
+            <div class="menu-hero__flower menu-hero__flower--one"></div>
+            <div class="menu-hero__flower menu-hero__flower--two"></div>
+            <div class="menu-hero__flower menu-hero__flower--three"></div>
+          </div>
+
+          <div class="menu-mini-panels">
+            <article class="menu-mini-panel">
+              <span class="menu-mini-panel__label">Arena Vibe</span>
+              <strong>Sunny doodle cliffs</strong>
+              <p>Float up the sketchy platforms and bonk the other rock off balance.</p>
+            </article>
+            <article class="menu-mini-panel">
+              <span class="menu-mini-panel__label">Combat Hooks</span>
+              <strong>Fast swings and goofy abilities</strong>
+              <p>Pick a weird weapon, time your cooldowns, and chip the enemy into pebbles.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="weaponsScreen" class="screen weapons-screen hidden">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Choose Your Rock Gear</p>
+            <h2>Weapons Menu</h2>
+          </div>
+          <button id="backToMenuButton" class="secondary-button" type="button">
+            Back
+          </button>
+        </div>
+
+        <div id="weaponGrid" class="weapon-grid"></div>
+
+        <div class="weapon-detail-panel">
+          <div>
+            <p class="eyebrow">Selected</p>
+            <h3 id="weaponDetailName">Wooden Sword</h3>
+          </div>
+          <p id="weaponDetailFlavor" class="weapon-detail-flavor"></p>
+          <div class="weapon-detail-stats">
+            <div>
+              <span class="stat-label">Swing</span>
+              <strong id="weaponDetailSwing"></strong>
+            </div>
+            <div>
+              <span class="stat-label">Ability</span>
+              <strong id="weaponDetailAbility"></strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="battleScreen" class="screen battle-screen hidden">
+        <header class="battle-hud">
+          <div class="health-panel player-panel">
+            <div class="health-panel__meta">
+              <span class="health-label">Player Rock</span>
+              <strong id="playerWeaponLabel">Wooden Sword</strong>
+            </div>
+            <div class="health-bar">
+              <div id="playerHealthFill" class="health-bar__fill player-fill"></div>
+            </div>
+            <span id="playerHealthText" class="health-value">250 / 250</span>
+          </div>
+
+          <div class="match-center">
+            <span class="match-badge">rok battles</span>
+            <strong id="matchStatus">Fight!</strong>
+            <p id="matchDetail">Weapon matchup loading...</p>
+          </div>
+
+          <div class="health-panel enemy-panel">
+            <div class="health-panel__meta">
+              <span class="health-label">Dummy Rock</span>
+              <strong id="enemyWeaponLabel">Shield</strong>
+            </div>
+            <div class="health-bar">
+              <div id="enemyHealthFill" class="health-bar__fill enemy-fill"></div>
+            </div>
+            <span id="enemyHealthText" class="health-value">250 / 250</span>
+          </div>
+        </header>
+
+        <div class="arena-shell">
+          <canvas id="gameCanvas" width="1440" height="810"></canvas>
+          <div id="combatCaption" class="combat-caption"></div>
+          <div id="roundPrompt" class="round-prompt">Tap Play to start a match.</div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="joystick-cluster">
+            <div id="joystickPad" class="joystick-pad">
+              <div class="joystick-ring"></div>
+              <div id="joystickThumb" class="joystick-thumb"></div>
+            </div>
+            <span class="control-hint">Move</span>
+          </div>
+
+          <button id="jumpButton" class="control-button jump-button" type="button">
+            <span class="control-button__title">Jump</span>
+            <span class="control-button__hint">Space</span>
+          </button>
+
+          <button id="swingButton" class="control-button swing-button" type="button">
+            <span class="control-button__title">Swing</span>
+            <span id="swingCooldownText" class="control-button__hint">Ready</span>
+          </button>
+
+          <button id="abilityButton" class="control-button ability-button" type="button">
+            <span class="control-button__title">Ability</span>
+            <span id="abilityCooldownText" class="control-button__hint">Ready</span>
+          </button>
+        </div>
+
+        <div id="resultOverlay" class="result-overlay hidden">
+          <div class="result-card">
+            <p class="eyebrow">Match Result</p>
+            <h2 id="resultTitle">Rock Solid!</h2>
+            <p id="resultText">The arena is ready for another round.</p>
+            <div class="result-actions">
+              <button id="rematchButton" class="rock-play-button rock-play-button--small" type="button">
+                <span class="rock-play-button__label">Rematch</span>
+              </button>
+              <button id="returnToMenuButton" class="secondary-button" type="button">
+                Main Menu
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
